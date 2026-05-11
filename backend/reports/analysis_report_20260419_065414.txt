@@ -1,0 +1,100 @@
+============================================================
+BÁO CÁO PHÂN TÍCH MẬT ĐỘ NHU CẦU KHÁCH HÀNG - TOPZONE
+Nha Trang, Việt Nam
+============================================================
+
+Ngày Phân Tích: 2026-04-19T06:53:35.676920
+Tổng Số POI Đã Phân Tích: 2836
+Phương Pháp Phân Tích: LƯỚI NHIỆT
+
+============================================================
+TÓM TẮT QUAN TRỌNG
+============================================================
+
+KẾT QUẢ PHÂN TÍCH LƯỚI NHIỆT:
+- Mật Độ Tối Đa Trên Ô: 130.28 Điểm (Thô: 880.0999999999924)
+- Tổng Số Ô Lưới: 841
+- Độ Phân Giải Lưới: 29 x 29
+- Hiệu Ứng Làm Mượt (Gaussian Sigma): 1.5
+
+GIẢI THÍCH MẬT ĐỘ:
+- Khu Vực Mật Độ Cao (Đỏ): 96.0+ POI - Vị trí hàng đầu
+- Khu Vực Mật Độ Trung Bình (Vàng): 65.0-96.0 POI - Tiềm năng tốt
+- Khu Vực Mật Độ Thấp (Xanh): 32.0-65.0 POI - Cơ hội phát triển
+- Khu Vực Mật Độ Rất Thấp (Xanh Dương): 0-32.0 POI - Khoảng trống thị trường
+
+============================================================
+NHẬN ĐỊNH KINH DOANH & KHUYẾN NGHỊ
+============================================================
+
+PHÂN TÍCH THỊ TRƯỜNG:
+- Tổng Bộ Dữ Liệu POI: 2836 điểm đã phân tích
+- Hệ Thống Trọng Số: Áp dụng (Ưu tiên: Shop 1.5x, Tourism 1.3x, Leisure 1.2x)
+- Phương Pháp Phân Tích: LƯỚI NHIỆT - Hiển thị mật độ trên toàn khu vực
+- Phân Tích Lưới: Hiển thị cường độ nhu cầu trên địa lý
+- Ý Nghĩa Kinh Doanh: Vùng đỏ = Cạnh tranh cao, Vùng xanh = Cơ hội thị trường
+
+KHUYẾN NGHỊ CHIẾN LƯỢC:
+1. Tập trung mở rộng ở khu vực có điểm LƯỚI NHIỆT cao nhất
+2. Cân nhắc tình trạng bão hòa thị trường ở cụm POI dày đặc
+3. Đánh giá khả năng tiếp cận giao thông đến vị trí được đề xuất
+4. Theo dõi mô hình du lịch theo mùa ở Nha Trang
+5. Xác thực kết quả với dữ liệu lưu lượng khách hàng
+
+CÁC BƯỚC TIẾP THEO:
+- Xem bản đồ tương tác để lập kế hoạch vị trí chi tiết
+- Thực hiện khảo sát thực địa các khu vực được đề xuất
+- Phân tích vị thế cạnh tranh ở khu vực mục tiêu
+- Phát triển chiến lược định dạng cửa hàng dựa trên mô hình nhu cầu địa phương
+
+============================================================
+DANH SÁCH VỊ TRÍ TỐI ƯU ĐỀ XUẤT
+============================================================
+Hệ thống đã đề xuất 5 vị trí tốt nhất dựa trên mật độ nhu cầu
+và tránh né 5 đối thủ cạnh tranh lân cận:
+
+⭐ Đề xuất #1:
+   - Tọa độ: 12.23195, 109.19905
+   - Điểm tổng hợp: 100.00 / 100
+   - Cơ sở phân tích: Heatmap
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 1056m)
+
+⭐ Đề xuất #2:
+   - Tọa độ: 12.23035, 109.19647
+   - Điểm tổng hợp: 100.00 / 100
+   - Cơ sở phân tích: Heatmap
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 1013m)
+
+⭐ Đề xuất #3:
+   - Tọa độ: 12.25877, 109.19849
+   - Điểm tổng hợp: 86.70 / 100
+   - Cơ sở phân tích: Heatmap
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 912m)
+
+⭐ Đề xuất #4:
+   - Tọa độ: 12.23453, 109.19822
+   - Điểm tổng hợp: 81.30 / 100
+   - Cơ sở phân tích: Heatmap
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 813m)
+
+⭐ Đề xuất #5:
+   - Tọa độ: 12.22105, 109.20103
+   - Điểm tổng hợp: 77.75 / 100
+   - Cơ sở phân tích: Heatmap
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 2159m)
+
+
+============================================================
+CHI TIẾT KỸ THUẬT
+============================================================
+
+Thông Số Phân Tích:
+- Vị Trí: Nha Trang, Việt Nam (12.24°N, 109.18°E)
+- Loại POI: Tiện ích, Cửa hàng, Văn phòng, Du lịch, Giải trí
+- Phương Pháp Phân Tích: LƯỚI NHIỆT
+- Nguồn Dữ Liệu: OpenStreetMap qua Overpass API
+
+Báo Cáo Được Tạo: 2026-04-19 06:54:14
+Hệ Thống: TOPZONE Phân Tích Nhu Cầu v1.0
+
+============================================================

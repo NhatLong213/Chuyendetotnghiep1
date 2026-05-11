@@ -1,0 +1,99 @@
+============================================================
+BÁO CÁO PHÂN TÍCH MẬT ĐỘ NHU CẦU KHÁCH HÀNG - TOPZONE
+Nha Trang, Việt Nam
+============================================================
+
+Ngày Phân Tích: 2026-04-19T07:01:58.620356
+Tổng Số POI Đã Phân Tích: 2836
+Phương Pháp Phân Tích: ƯỚC TÍNH MẬT ĐỘ KERNEL
+
+============================================================
+TÓM TẮT QUAN TRỌNG
+============================================================
+
+KẾT QUẢ ƯỚC TÍNH MẬT ĐỘ KERNEL (KDE):
+- Phạm Vi Mật Độ: 0.0000 - 0.0000
+- Bán Kính Ước Tính (Bandwidth): ~1145.5m (Tiêu chuẩn Scott)
+- Khu Vực Mật Độ Đỉnh Điểm: Điểm nóng cho cửa hàng TOPZONE
+- Phân Bố Mật Độ Mượt: Mô hình nhu cầu tự nhiên
+
+ƯU THẾ KDE:
+- Biểu diễn mật độ liên tục
+- Làm mượt thống kê dữ liệu POI
+- Xác định tập trung nhu cầu tự nhiên
+
+============================================================
+NHẬN ĐỊNH KINH DOANH & KHUYẾN NGHỊ
+============================================================
+
+PHÂN TÍCH THỊ TRƯỜNG:
+- Tổng Bộ Dữ Liệu POI: 2836 điểm đã phân tích
+- Hệ Thống Trọng Số: Áp dụng (Ưu tiên: Shop 1.5x, Tourism 1.3x, Leisure 1.2x)
+- Phương Pháp Phân Tích: ƯỚC TÍNH MẬT ĐỘ KERNEL - Tạo bề mặt mật độ mượt
+- Phân Tích KDE: Ước tính mật độ thống kê
+- Ý Nghĩa Kinh Doanh: Biểu diễn mượt các mô hình nhu cầu
+
+KHUYẾN NGHỊ CHIẾN LƯỢC:
+1. Tập trung mở rộng ở khu vực có điểm ƯỚC TÍNH MẬT ĐỘ KERNEL cao nhất
+2. Cân nhắc tình trạng bão hòa thị trường ở cụm POI dày đặc
+3. Đánh giá khả năng tiếp cận giao thông đến vị trí được đề xuất
+4. Theo dõi mô hình du lịch theo mùa ở Nha Trang
+5. Xác thực kết quả với dữ liệu lưu lượng khách hàng
+
+CÁC BƯỚC TIẾP THEO:
+- Xem bản đồ tương tác để lập kế hoạch vị trí chi tiết
+- Thực hiện khảo sát thực địa các khu vực được đề xuất
+- Phân tích vị thế cạnh tranh ở khu vực mục tiêu
+- Phát triển chiến lược định dạng cửa hàng dựa trên mô hình nhu cầu địa phương
+
+============================================================
+DANH SÁCH VỊ TRÍ TỐI ƯU ĐỀ XUẤT
+============================================================
+Hệ thống đã đề xuất 5 vị trí tốt nhất dựa trên mật độ nhu cầu
+và tránh né 5 đối thủ cạnh tranh lân cận:
+
+⭐ Đề xuất #1:
+   - Tọa độ: 12.23035, 109.19647
+   - Điểm tổng hợp: 82.63 / 100
+   - Cơ sở phân tích: KDE
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 1013m)
+
+⭐ Đề xuất #2:
+   - Tọa độ: 12.23247, 109.19859
+   - Điểm tổng hợp: 81.34 / 100
+   - Cơ sở phân tích: KDE
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 980m)
+
+⭐ Đề xuất #3:
+   - Tọa độ: 12.22860, 109.19913
+   - Điểm tổng hợp: 74.32 / 100
+   - Cơ sở phân tích: KDE
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 1336m)
+
+⭐ Đề xuất #4:
+   - Tọa độ: 12.24200, 109.19696
+   - Điểm tổng hợp: 70.66 / 100
+   - Cơ sở phân tích: KDE
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 707m)
+
+⭐ Đề xuất #5:
+   - Tọa độ: 12.23300, 109.19575
+   - Điểm tổng hợp: 66.81 / 100
+   - Cơ sở phân tích: KDE
+   - Phạt cạnh tranh: Có (gần đối thủ) (Đối thủ gần nhất: 724m)
+
+
+============================================================
+CHI TIẾT KỸ THUẬT
+============================================================
+
+Thông Số Phân Tích:
+- Vị Trí: Nha Trang, Việt Nam (12.24°N, 109.18°E)
+- Loại POI: Tiện ích, Cửa hàng, Văn phòng, Du lịch, Giải trí
+- Phương Pháp Phân Tích: ƯỚC TÍNH MẬT ĐỘ KERNEL
+- Nguồn Dữ Liệu: OpenStreetMap qua Overpass API
+
+Báo Cáo Được Tạo: 2026-04-19 07:02:23
+Hệ Thống: TOPZONE Phân Tích Nhu Cầu v1.0
+
+============================================================

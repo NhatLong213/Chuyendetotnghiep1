@@ -1,0 +1,15 @@
+Flask==3.0.0
+Flask-CORS==4.0.0
+Flask-RESTful==0.3.10
+pandas==2.2.0
+geopandas==1.0.0
+folium==0.17.0
+requests==2.31.0
+osmium==3.7.0
+scipy==1.13.0
+scikit-learn==1.5.0
+numpy==1.26.0
+python-dotenv==1.0.0
+matplotlib==3.8.0
+seaborn==0.13.0
+shapely==2.0.0

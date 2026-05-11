@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOPZONE Demand Analysis - Nha Trang</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- MarkerCluster CSS -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+            --danger-gradient: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+            --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            --bg-color: #f3f4f6;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-radius: 12px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            /* Prevent body scrolling if not needed */
+        }
+
+        .navbar {
+            background: var(--primary-gradient);
+            box-shadow: var(--shadow-md);
+            padding: 1rem 1.5rem;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: var(--transition);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .main-content {
+            padding: 1rem;
+        }
+
+        #map {
+            height: calc(100vh - 100px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            border: 2px solid white;
+            transition: var(--transition);
+        }
+
+        .card {
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .card-header {
+            background: transparent;
+            color: var(--text-main);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+            padding: 1rem 0 0.5rem 0;
+        }
+
+        .card-header h5 {
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            padding: 0.6rem 1rem;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger-gradient);
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-warning:hover {
+            box-shadow: 0 6px 15px rgba(245, 158, 11, 0.4);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-gradient);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            border: 2px solid #4f46e5;
+            color: #4f46e5;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-secondary {
+            border: 2px solid #6b7280;
+            color: #6b7280;
+            background: transparent;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #6b7280;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-info {
+            border: 2px solid #06b6d4;
+            color: #06b6d4;
+            background: transparent;
+        }
+
+        .btn-outline-info:hover {
+            background: #06b6d4;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .form-section {
+            background-color: white;
+            padding: 1.25rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+        }
+
+        .form-section:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .form-section h6 {
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 8px 0;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .status-loading {
+            background: var(--warning-gradient);
+            color: white;
+            box-shadow: 0 2px 5px rgba(245, 158, 11, 0.3);
+        }
+
+        .status-success {
+            background: var(--success-gradient);
+            color: white;
+            box-shadow: 0 2px 5px rgba(16, 185, 129, 0.3);
+        }
+
+        .status-error {
+            background: var(--danger-gradient);
+            color: white;
+            box-shadow: 0 2px 5px rgba(239, 68, 68, 0.3);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            background: var(--primary-gradient);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+
+        /* Form Controls */
+        .form-check-input {
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: #4f46e5;
+            border-color: #4f46e5;
+        }
+
+        .form-select {
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+            font-size: 0.9rem;
+        }
+
+        .form-select:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Competitor section */
+        .competitor-brand {
+            display: flex;
+            align-items: center;
+            padding: 8px 10px;
+            margin-bottom: 6px;
+            background: #f9fafb;
+            border-radius: 8px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .competitor-brand:hover {
+            background: white;
+            border-color: #e5e7eb;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .competitor-brand .brand-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .competitor-brand .badge {
+            margin-left: auto;
+            font-size: 0.75rem;
+            padding: 0.4em 0.8em;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .competitor-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #competitorBrands {
+            scrollbar-width: thin;
+        }
+
+        /* Map Legend */
+        .map-legend {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            z-index: 1000;
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: slideInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .legend-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.8rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 6px 0;
+            font-weight: 500;
+        }
+
+        .legend-color {
+            display: inline-block;
+            width: 24px;
+            height: 12px;
+            margin-right: 12px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Optimal Table */
+        .optimal-table {
+            font-size: 0.85rem;
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+        }
+
+        .optimal-table th {
+            background: var(--warning-gradient);
+            color: white;
+            font-size: 0.8rem;
+            padding: 8px 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .optimal-table td {
+            padding: 8px 10px;
+            vertical-align: middle;
+            background: white;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .optimal-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .optimal-table tr:hover td {
+            background-color: #f9fafb;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: var(--border-radius);
+            border: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            border-bottom: none;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+
+        .modal-header .btn-close:hover {
+            opacity: 1;
+        }
+
+        /* Map Modal Specific */
+        #mapModal .modal-fullscreen {
+            width: 100vw;
+            height: 100vh;
+            max-width: 100%;
+            margin: 0;
+        }
+
+        #mapModal .modal-dialog {
+            margin: 0;
+            height: 100vh;
+        }
+
+        #mapModal .modal-content {
+            height: 100vh;
+            border-radius: 0;
+        }
+
+        #mapContainer {
+            width: 100%;
+            height: 100%;
+            display: block;
+            flex: 1;
+        }
+
+        #mapContainer .leaflet-container {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .optimal-marker {
+            background: #FFD700;
+            border: 2px solid #FF6600;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#" data-i18n="nav_title">
+                📍 TOPZONE Demand Analysis System
+            </a>
+            <div class="d-flex align-items-center ms-auto">
+                <span class="navbar-text text-white me-3" style="opacity: 0.9; font-size: 0.9rem;"
+                    data-i18n="nav_subtitle">
+                    Nha Trang, Vietnam | Analysis System v1.0
+                </span>
+                <button class="btn btn-sm btn-outline-light d-flex align-items-center me-2" data-bs-toggle="modal"
+                    data-bs-target="#helpModal" style="border-radius: 20px;">
+                    <span class="me-1">ℹ️</span><span data-i18n="nav_help">Guide</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container-fluid main-content">
+        <div class="row" style="height: calc(100vh - 100px);">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="sidebar">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-i18n="panel_title">🔧 Control Panel</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Health Check -->
+                            <div class="form-section">
+                                <h6 data-i18n="sys_status">System Status</h6>
+                                <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="checkHealth()">
+                                    <span data-i18n="btn_check_health">Check System Health</span>
+                                </button>
+                                <div id="healthStatus"></div>
+                            </div>
+
+                            <!-- POI Data Extraction -->
+                            <div class="form-section">
+                                <h6 data-i18n="poi_title">1. <span data-i18n="btn_fetch_poi">Fetch POI Data</span></h6>
+                                <div class="mb-3">
+                                    <label class="form-label" data-i18n="poi_types">POI Types:</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="poiAmenity" checked>
+                                        <label class="form-check-label">Amenity</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="poiShop" checked>
+                                        <label class="form-check-label">Shop</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="poiOffice" checked>
+                                        <label class="form-check-label">Office</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="poiTourism" checked>
+                                        <label class="form-check-label">Tourism</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="poiLeisure" checked>
+                                        <label class="form-check-label">Leisure</label>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="fetchPOIs()">
+                                    <span data-i18n="btn_fetch_poi">Fetch POI Data</span>
+                                </button>
+                                <div id="poiStatus" class="mt-2"></div>
+                                <div id="poiStats" class="mt-2"></div>
+                                <canvas id="poiChart" height="200" style="margin-top: 10px; display: none;"></canvas>
+                            </div>
+
+                            <!-- Analysis -->
+                            <div class="form-section">
+                                <h6 data-i18n="analysis_title">2. <span data-i18n="btn_analyze">Analyze Density</span>
+                                </h6>
+                                <div class="mb-3">
+                                    <label class="form-label" data-i18n="method_label">Method:</label>
+                                    <select id="analysisMethod" class="form-select form-select-sm">
+                                        <option value="kde">KDE (Kernel Density)</option>
+                                        <option value="clustering">Clustering</option>
+                                        <option value="heatmap">Heatmap Grid</option>
+                                    </select>
+                                </div>
+
+                                <div id="clusteringParams" class="mb-3 p-2"
+                                    style="display: none; border: 1px solid #4f46e5; border-radius: 8px; background-color: rgba(79, 70, 229, 0.05);">
+                                    <label class="form-label"
+                                        style="font-size:0.85rem; font-weight: 600; color: #4f46e5;">Epsilon (Radius in
+                                        meters): <span id="epsVal">800</span>m</label>
+                                    <input type="range" class="form-range" id="dbscanEps" min="100" max="2000"
+                                        step="100" value="800"
+                                        oninput="document.getElementById('epsVal').innerText = this.value">
+
+                                    <label class="form-label mt-2"
+                                        style="font-size:0.85rem; font-weight: 600; color: #4f46e5;">Min Points: <span
+                                            id="minPtsVal">5</span></label>
+                                    <input type="range" class="form-range" id="dbscanMinPts" min="2" max="20" step="1"
+                                        value="5" oninput="document.getElementById('minPtsVal').innerText = this.value">
+                                </div>
+
+                                <button class="btn btn-primary w-100" onclick="analyzeDensity()">
+                                    <span data-i18n="btn_analyze">Analyze Density</span>
+                                </button>
+                                <div id="analysisStatus" class="mt-2"></div>
+                            </div>
+
+                            <!-- Visualization -->
+                            <div class="form-section">
+                                <h6 data-i18n="map_title">3. Generate Map</h6>
+                                <button class="btn btn-primary w-100" onclick="generateMap()">
+                                    <span data-i18n="btn_map">Create Interactive Map</span>
+                                </button>
+                                <div id="mapStatus" class="mt-2"></div>
+                            </div>
+
+
+
+                            <!-- Competitor Management -->
+                            <div class="form-section" style="border-left: 3px solid #dc3545;">
+                                <h6 data-i18n="comp_title">3. Competitor Scan</h6>
+                                <p style="font-size:0.8rem;color:#666;"><span data-i18n="comp_desc">Identify nearby
+                                        mobile stores to avoid placing too close.</span></p>
+
+                                <div class="d-flex justify-content-between mb-2"
+                                    style="font-size: 0.8rem; padding: 0 5px;">
+                                    <a href="#" onclick="selectAllCompetitors(true); return false;"
+                                        style="text-decoration: none; color: #0d6efd;"><span data-i18n="select_all">[+]
+                                            Select All</span></a>
+                                    <a href="#" onclick="selectAllCompetitors(false); return false;"
+                                        style="text-decoration: none; color: #dc3545;"><span
+                                            data-i18n="deselect_all">[-] Deselect All</span></a>
+                                </div>
+
+                                <div id="competitorBrands" class="mb-2"
+                                    style="max-height: 180px; overflow-y: auto; border: 1px solid #dee2e6; padding: 8px; border-radius: 4px;">
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_fpt_shop" checked>
+                                        <span class="brand-dot" style="background:#FF6600;"></span>
+                                        <label class="form-check-label" for="comp_fpt_shop">FPT Shop</label>
+                                        <span class="badge bg-secondary" id="count_fpt_shop">-</span>
+                                    </div>
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_cellphones" checked>
+                                        <span class="brand-dot" style="background:#E21C1C;"></span>
+                                        <label class="form-check-label" for="comp_cellphones">CellphoneS</label>
+                                        <span class="badge bg-secondary" id="count_cellphones">-</span>
+                                    </div>
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_tgdd" checked>
+                                        <span class="brand-dot" style="background:#FFD600;"></span>
+                                        <label class="form-check-label" for="comp_tgdd">Thế Giới Di Động</label>
+                                        <span class="badge bg-secondary" id="count_tgdd">-</span>
+                                    </div>
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_viettel_store" checked>
+                                        <span class="brand-dot" style="background:#E50019;"></span>
+                                        <label class="form-check-label" for="comp_viettel_store">Viettel Store</label>
+                                        <span class="badge bg-secondary" id="count_viettel_store">-</span>
+                                    </div>
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_samsung_store">
+                                        <span class="brand-dot" style="background:#1428A0;"></span>
+                                        <label class="form-check-label" for="comp_samsung_store">Samsung Store</label>
+                                        <span class="badge bg-secondary" id="count_samsung_store">-</span>
+                                    </div>
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_xiaomi_store">
+                                        <span class="brand-dot" style="background:#FF6900;"></span>
+                                        <label class="form-check-label" for="comp_xiaomi_store">Xiaomi Store</label>
+                                        <span class="badge bg-secondary" id="count_xiaomi_store">-</span>
+                                    </div>
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_oppo_store">
+                                        <span class="brand-dot" style="background:#1A8A37;"></span>
+                                        <label class="form-check-label" for="comp_oppo_store">OPPO Store</label>
+                                        <span class="badge bg-secondary" id="count_oppo_store">-</span>
+                                    </div>
+                                    <div class="competitor-brand">
+                                        <input class="form-check-input" type="checkbox" id="comp_di_dong_viet">
+                                        <span class="brand-dot" style="background:#0066CC;"></span>
+                                        <label class="form-check-label" for="comp_di_dong_viet">Di Động Việt</label>
+                                        <span class="badge bg-secondary" id="count_di_dong_viet">-</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-danger btn-sm w-100 mb-1" onclick="fetchCompetitors()">
+                                    <span data-i18n="btn_scan_comp">Scan Competitors</span>
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm w-100 mb-1"
+                                    onclick="toggleCompetitorsOnMap()">
+                                    <span data-i18n="btn_toggle_map">Toggle on Map</span>
+                                </button>
+                                <button class="btn btn-outline-info btn-sm w-100" onclick="clearCompetitorCache()">
+                                    <span data-i18n="btn_clear_cache">🔄 Clear Cache & Rescan</span>
+                                </button>
+                                <div id="competitorStatus" class="mt-2"></div>
+                                <canvas id="competitorChart" height="200"
+                                    style="margin-top: 10px; display: none;"></canvas>
+                            </div>
+
+                            <!-- Optimal Locations -->
+                            <div class="form-section" style="border-left: 3px solid #ffc107;">
+                                <h6 data-i18n="opt_title">4. Optimal Locations</h6>
+                                <p style="font-size:0.8rem;color:#666;"><span data-i18n="opt_desc">Find new TOPZONE
+                                        locations based on POI density and avoiding competitors.</span></p>
+                                <div class="mb-2">
+                                    <label class="form-label" style="font-size:0.85rem;"><span
+                                            data-i18n="num_suggestions">Number of suggestions:</span></label>
+                                    <select id="numLocations" class="form-select form-select-sm">
+                                        <option value="3">3</option>
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-warning btn-sm w-100" onclick="findOptimalLocations()">
+                                    <span data-i18n="btn_find_opt">Find Optimal Locations</span>
+                                </button>
+                                <div id="optimalStatus" class="mt-2"></div>
+                                <div id="optimalResults" class="mt-2"></div>
+                            </div>
+
+                            <!-- Report -->
+                            <div class="form-section" style="border-left: 3px solid #28a745;">
+                                <h6 data-i18n="rep_title">5. Export Report</h6>
+                                <p style="font-size:0.8rem;color:#666;"><span data-i18n="rep_desc">Generate
+                                        comprehensive report of analysis and suggested locations.</span></p>
+                                <button class="btn btn-success w-100" onclick="generateReport()">
+                                    <span data-i18n="btn_download">Download Report</span>
+                                </button>
+                                <div id="reportStatus" class="mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Map Area -->
+            <div class="col-md-9">
+                <div id="map"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal fade" id="resultsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle" data-i18n="results_modal_title">Analysis Results</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Modal -->
+    <div class="modal fade" id="mapModal" tabindex="-1">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-i18n="map_modal_title">Interactive Analysis Map</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="mapContainer"></div>
+                    <div id="mapLegend" class="map-legend" style="display: none;">
+                        <div class="legend-title">🔥 Heatmap Intensity</div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #0066FF;"></div>
+                            <span>Very Low</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #00FFFF;"></div>
+                            <span>Low</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #00FF00;"></div>
+                            <span>Medium</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FFFF00;"></div>
+                            <span>High</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FF6600;"></div>
+                            <span>Very High</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FF0000;"></div>
+                            <span>Peak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help/Documentation Modal -->
+    <div class="modal fade" id="helpModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header"
+                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="modal-title" data-i18n="help_modal_title">📖 User Guide & Technical Report</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="line-height: 1.6;">
+                    <h6 data-i18n="help_workflow">1. Workflow</h6>
+                    <p data-i18n="help_workflow_desc">The system operates in 4 steps:</p>
+                    <ol>
+                        <li data-i18n="help_step1"><strong>Fetch POI:</strong> Scan points of interest from
+                            OpenStreetMap in the analysis area.</li>
+                        <li><strong>Phân tích mật độ (<span data-i18n="btn_analyze">Analyze Density</span>):</strong>
+                            Chọn 1 trong 3 thuật toán không gian (KDE, DBSCAN, Heatmap) để tìm ra các "điểm nóng" có mật
+                            độ khách hàng tiềm năng cao nhất.</li>
+                        <li data-i18n="help_step3"><strong>Competitors:</strong> Apply penalty radius to avoid placing
+                            new stores too close to competitors.</li>
+                        <li data-i18n="help_step4"><strong>Find Optimal Location:</strong> Combine POI hotspots and
+                            competitor avoidance.</li>
+                    </ol>
+
+                    <hr>
+
+                    <h6 data-i18n="help_methods">2. Explanation of Spatial Analysis Methods</h6>
+                    <div class="accordion" id="methodAccordion">
+                        <!-- KDE -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseKDE">
+                                    <strong>KDE (Kernel Density Estimation)</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseKDE" class="accordion-collapse collapse show"
+                                data-bs-parent="#methodAccordion">
+                                <div class="accordion-body">
+                                    <div data-i18n="help_kde_desc">Kernel Density Estimation. Smooths discrete POI
+                                        points into a continuous density surface.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- DBSCAN -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseDBSCAN">
+                                    <strong>DBSCAN Clustering</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseDBSCAN" class="accordion-collapse collapse"
+                                data-bs-parent="#methodAccordion">
+                                <div class="accordion-body">
+                                    <div data-i18n="help_dbscan_desc">Density-based spatial clustering. Automatically
+                                        groups nearby POIs into Commercial Clusters.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Heatmap -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseHeatmap">
+                                    <strong>Heatmap Grid (Lưới Nhiệt)</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseHeatmap" class="accordion-collapse collapse"
+                                data-bs-parent="#methodAccordion">
+                                <div class="accordion-body">
+                                    <div data-i18n="help_heatmap_desc">Divides the map into grids and counts POIs. Fast,
+                                        simple, easy to interpret.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h6 data-i18n="help_scoring">3. How is the Score calculated?</h6>
+                    <p data-i18n="help_scoring_desc">When suggesting optimal locations, the system calculates
+                        <code>Final_Score</code> using the formula:
+                    </p>
+                    <div class="alert alert-info" role="alert">
+                        <code data-i18n="help_formula">Final_Score = POI_Density_Score - Competitor_Penalty_Score</code>
+                    </div>
+                    <ul>
+                        <li data-i18n="help_score_rule1">Locations in POI hotspots will have high scores.</li>
+                        <li data-i18n="help_score_rule2">If a location is near a competitor, points will be deducted.
+                        </li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal"><span
+                            data-i18n="btn_understood">Understood</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const translations = {
+            "en": {
+                "nav_title": "TOPZONE Demand Analysis System",
+                "nav_subtitle": "Nha Trang, Vietnam | Analysis System v1.0",
+                "nav_help": "ℹ️ Guide",
+                "nav_lang": "🇻🇳 VN",
+                "panel_title": "🔧 Control Panel",
+                "sys_status": "System Status",
+                "btn_check_health": "<span data-i18n="btn_check_health">Check System Health</span>",
+                "poi_title": "1. <span data-i18n="btn_fetch_poi">Fetch POI Data</span>",
+                "poi_types": "POI Types:",
+                "btn_fetch_poi": "<span data-i18n="btn_fetch_poi">Fetch POI Data</span>",
+                "analysis_title": "2. <span data-i18n="btn_analyze">Analyze Density</span>",
+                "method_label": "Method:",
+                "btn_analyze": "<span data-i18n="btn_analyze">Analyze Density</span>",
+                "map_title": "3. Generate Map",
+                "btn_map": "<span data-i18n="btn_map">Create Interactive Map</span>",
+                "comp_title": "3. Competitor Scan",
+                "comp_desc": "Identify nearby mobile stores to avoid placing too close.",
+                "select_all": "[+] Select All",
+                "deselect_all": "[-] Deselect All",
+                "btn_scan_comp": "Scan Competitors",
+                "btn_toggle_map": "Toggle on Map",
+                "btn_clear_cache": "🔄 Clear Cache & Rescan",
+                "opt_title": "4. Optimal Locations",
+                "opt_desc": "Find new TOPZONE locations based on POI density and avoiding competitors.",
+                "num_suggestions": "Number of suggestions:",
+                "btn_find_opt": "Find Optimal Locations",
+                "rep_title": "5. Export Report",
+                "rep_desc": "Generate comprehensive report of analysis and suggested locations.",
+                "btn_download": "Download Report",
+                "results_modal_title": "Analysis Results",
+                "map_modal_title": "Interactive Analysis Map",
+                "help_modal_title": "📖 User Guide & Technical Report",
+                "help_workflow": "1. Workflow",
+                "help_workflow_desc": "The system operates in 4 steps:",
+                "help_step1": "<strong>Fetch POI:</strong> Scan points of interest from OpenStreetMap in the analysis area.",
+                "help_step2": "<strong><span data-i18n="btn_analyze">Analyze Density</span>:</strong> Choose spatial algorithms (KDE, DBSCAN, Heatmap) to find hotspots.",
+                "help_step3": "<strong>Competitors:</strong> Apply penalty radius to avoid placing new stores too close to competitors.",
+                "help_step4": "<strong>Find Optimal Location:</strong> Combine POI hotspots and competitor avoidance.",
+                "help_methods": "2. Explanation of Spatial Analysis Methods",
+                "help_kde_desc": "Kernel Density Estimation. Smooths discrete POI points into a continuous density surface.",
+                "help_dbscan_desc": "Density-based spatial clustering. Automatically groups nearby POIs into 'Commercial Clusters'.",
+                "help_heatmap_desc": "Divides the map into equal-sized grids and counts POIs.",
+                "help_scoring": "3. How is the Score calculated?",
+                "help_scoring_desc": "When suggesting optimal locations, the system calculates <code>Final_Score</code> using the formula:",
+                "help_formula": "<code>Final_Score = POI_Density_Score - Competitor_Penalty_Score</code>",
+                "help_score_rule1": "Locations in POI 'hotspots' will have high scores.",
+                "help_score_rule2": "If a location is near a competitor store, the system will deduct points.",
+                "btn_understood": "Understood",
+                "chart_poi_dist": "POI Distribution",
+                "chart_comp_count": "Competitor Count",
+                "alert_select_poi": "Please select at least one POI type.",
+                "alert_fetch_success": "Fetched POIs successfully!",
+                "alert_error": "Error: ",
+                "alert_scan_success": "Competitors scanned successfully!",
+                "alert_opt_success": "Found optimal locations!",
+                "alert_no_poi": "Please fetch POI data and analyze density first.",
+                "alert_no_comp": "Please scan competitors first.",
+                "alert_rep_success": "Report generated successfully!"
+            },
+            "vi": {
+                "nav_title": "Hệ Thống Phân Tích Nhu Cầu TOPZONE",
+                "nav_subtitle": "Nha Trang, Việt Nam | Hệ thống v1.0",
+                "nav_help": "ℹ️ Hướng dẫn",
+                "nav_lang": "🇬🇧 EN",
+                "panel_title": "🔧 Bảng Điều Khiển",
+                "sys_status": "Trạng Thái Hệ Thống",
+                "btn_check_health": "Kiểm Tra Hệ Thống",
+                "poi_title": "1. Lấy Dữ Liệu POI",
+                "poi_types": "Loại POI:",
+                "btn_fetch_poi": "Tải Dữ Liệu POI",
+                "analysis_title": "2. Phân Tích Mật Độ",
+                "method_label": "Phương pháp:",
+                "btn_analyze": "Phân Tích",
+                "map_title": "3. Tạo Bản Đồ",
+                "btn_map": "Tạo Bản Đồ Tương Tác",
+                "comp_title": "3. <span data-i18n="btn_scan_comp">Scan Competitors</span>",
+                "comp_desc": "Xác định các cửa hàng điện thoại lân cận để tránh đặt quá gần.",
+                "select_all": "<span data-i18n="select_all">[+] Select All</span>",
+                "deselect_all": "<span data-i18n="deselect_all">[-] Deselect All</span>",
+                "btn_scan_comp": "<span data-i18n="btn_scan_comp">Scan Competitors</span>",
+                "btn_toggle_map": "<span data-i18n="btn_toggle_map">Toggle on Map</span>",
+                "btn_clear_cache": "<span data-i18n="btn_clear_cache">🔄 Clear Cache & Rescan</span>",
+                "opt_title": "4. Vị Trí Tối Ưu",
+                "opt_desc": "Tìm vị trí đặt cửa hàng TOPZONE mới dựa trên mật độ POI và tránh né đối thủ.",
+                "num_suggestions": "<span data-i18n="num_suggestions">Number of suggestions:</span>",
+                "btn_find_opt": "<span data-i18n="btn_find_opt">Find Optimal Locations</span>",
+                "rep_title": "5. Xuất Báo Cáo",
+                "rep_desc": "Tạo báo cáo tổng hợp quá trình phân tích và danh sách vị trí đề xuất.",
+                "btn_download": "<span data-i18n="btn_download">Download Report</span>",
+                "results_modal_title": "Kết Quả Phân Tích",
+                "map_modal_title": "Bản Đồ Phân Tích Tương Tác",
+                "help_modal_title": "📖 Hướng Dẫn Sử Dụng & Báo Cáo Kỹ Thuật",
+                "help_workflow": "1. Quy trình thực hiện (Workflow)",
+                "help_workflow_desc": "Hệ thống hoạt động theo quy trình 4 bước:",
+                "help_step1": "<strong>Lấy dữ liệu (Fetch POI):</strong> Quét các điểm thu hút khách hàng từ OpenStreetMap trong khu vực phân tích.",
+                "help_step2": "<strong>Phân tích mật độ (<span data-i18n="btn_analyze">Analyze Density</span>):</strong> Chọn 1 trong 3 thuật toán không gian (KDE, DBSCAN, Heatmap) để tìm ra các 'điểm nóng'.",
+                "help_step3": "<strong>Quét đối thủ (Competitors):</strong> Áp dụng 'bán kính phạt' để tránh đặt cửa hàng mới quá gần đối thủ.",
+                "help_step4": "<strong>Tìm vị trí tối ưu:</strong> Hệ thống tự động kết hợp 'điểm nóng POI' và 'né tránh đối thủ'.",
+                "help_methods": "2. Giải thích 3 phương pháp phân tích không gian",
+                "help_kde_desc": "Phương pháp ước lượng mật độ hạt nhân. Thuật toán làm mịn các điểm POI rời rạc thành một bề mặt mật độ liên tục.",
+                "help_dbscan_desc": "Phương pháp phân cụm dựa trên mật độ. Thuật toán tự động nhóm các POI đứng gần nhau thành các 'Cụm thương mại'.",
+                "help_heatmap_desc": "Chia bản đồ thành các ô vuông (Grid) kích thước bằng nhau và đếm số lượng POI rơi vào từng ô.",
+                "help_scoring": "3. Điểm số (Score) được tính thế nào?",
+                "help_scoring_desc": "Khi gợi ý vị trí tối ưu, hệ thống tính toán <code>Final_Score</code> theo công thức:",
+                "help_formula": "<code data-i18n="help_formula">Final_Score = POI_Density_Score - Competitor_Penalty_Score</code>",
+                "help_score_rule1": "Vị trí nằm trong 'điểm nóng' POI sẽ có điểm cao.",
+                "help_score_rule2": "Nếu vị trí đó nằm gần một cửa hàng đối thủ (như TGDĐ), hệ thống sẽ trừ điểm.",
+                "btn_understood": "<span data-i18n="btn_understood">Understood</span>",
+                "chart_poi_dist": "Phân Bố POI",
+                "chart_comp_count": "Số Lượng Đối Thủ",
+                "alert_select_poi": "Vui lòng chọn ít nhất một loại POI.",
+                "alert_fetch_success": "Lấy dữ liệu POI thành công!",
+                "alert_error": "Lỗi: ",
+                "alert_scan_success": "Quét đối thủ thành công!",
+                "alert_opt_success": "Đã tìm thấy vị trí tối ưu!",
+                "alert_no_poi": "Vui lòng lấy dữ liệu POI và phân tích mật độ trước.",
+                "alert_no_comp": "Vui lòng quét đối thủ trước.",
+                "alert_rep_success": "Đã tạo báo cáo thành công!"
+            }
+        };
+
+        let currentLang = "en";
+
+        function t(key) {
+            return translations[currentLang][key] || key;
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === "en" ? "vi" : "en";
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                el.innerHTML = t(key);
+            });
+            // Update inputs if any
+            if (typeof poiChartInstance !== 'undefined' && poiChartInstance) {
+                poiChartInstance.options.plugins.title.text = t('chart_poi_dist');
+                poiChartInstance.update();
+            }
+            if (typeof competitorChartInstance !== 'undefined' && competitorChartInstance) {
+                competitorChartInstance.options.plugins.title.text = t('chart_comp_count');
+                competitorChartInstance.update();
+            }
+        }
+    </script>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Thêm vào cuối <body> sau script Leaflet -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // API Configuration
+        const API_BASE = 'http://localhost:5000/api';
+
+        // Map initialization
+        let map = L.map('map').setView([12.24, 109.18], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        let poiData = null;
+        let analysisResult = null;
+        let competitorData = null;        // Array of competitor stores
+        let competitorLayers = [];        // Leaflet layers on main map
+        let competitorsVisible = true;    // Toggle state
+        let optimalLayers = [];           // Optimal location markers
+        let optimalRecommendations = null;
+        let globalCompetitorCount = 0;
+        let poiChartInstance = null;
+        let competitorChartInstance = null;
+
+        // POI LayerGroup for proper cleanup
+        let poiLayerGroup = L.layerGroup().addTo(map);
+
+        // POI type config: color + weight + Vietnamese label
+        const POI_TYPE_CONFIG = {
+            'shop': { color: '#e74c3c', weight: 1.5, label: 'Cửa hàng', icon: '🛒' },
+            'tourism': { color: '#f39c12', weight: 1.3, label: 'Du lịch', icon: '🏖️' },
+            'leisure': { color: '#2ecc71', weight: 1.2, label: 'Giải trí', icon: '🎭' },
+            'amenity': { color: '#3498db', weight: 1.0, label: 'Tiện ích', icon: '🏪' },
+            'office': { color: '#9b59b6', weight: 0.8, label: 'Văn phòng', icon: '🏢' },
+        };
+
+        function getPoiTypeInfo(tags) {
+            if (!tags) return { type: 'other', subtype: '', color: '#95a5a6', weight: 1.0, label: 'Khác', icon: '📍' };
+            for (const [key, config] of Object.entries(POI_TYPE_CONFIG)) {
+                if (tags[key]) {
+                    return { type: key, subtype: tags[key], ...config };
+                }
+            }
+            return { type: 'other', subtype: '', color: '#95a5a6', weight: 1.0, label: 'Khác', icon: '📍' };
+        }
+
+        // Check system health
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`, { cache: 'no-store' });
+                if (!response.ok) {
+                    throw new Error(`${response.status} ${response.statusText}`);
+                }
+
+                await response.json();
+                showStatus('healthStatus', 'Hệ thống hoạt động tốt ✓', 'success');
+            } catch (error) {
+                showStatus('healthStatus', `Lỗi hệ thống ✗ (${error.message || error})`, 'error');
+            }
+        }
+
+        // Fetch POI data
+        async function fetchPOIs() {
+            showStatus('poiStatus', 'Đang tải dữ liệu POI...', 'loading');
+
+            try {
+                const poiTypes = [];
+                if (document.getElementById('poiAmenity').checked) poiTypes.push('amenity');
+                if (document.getElementById('poiShop').checked) poiTypes.push('shop');
+                if (document.getElementById('poiOffice').checked) poiTypes.push('office');
+                if (document.getElementById('poiTourism').checked) poiTypes.push('tourism');
+                if (document.getElementById('poiLeisure').checked) poiTypes.push('leisure');
+
+                const response = await fetch(`${API_BASE}/pois/fetch`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        bbox: [11.9, 109.1, 12.3, 110.0],
+                        poi_types: poiTypes
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`${response.status} ${response.statusText}: ${errorText}`);
+                }
+
+                const data = await response.json();
+                if (data.success) {
+                    poiData = data.data;
+                    showStatus('poiStatus', `✓ Fetched ${data.total_pois} POIs`, 'success');
+
+                    // Display stats
+                    let statsHtml = `<div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">${data.total_pois}</div>
+                            <div class="stat-label">Total POIs</div>
+                        </div>
+                    </div>`;
+                    document.getElementById('poiStats').innerHTML = statsHtml;
+
+                    // Plot on map
+                    plotPOIsOnMap(data.data);
+
+                    // Render POI Chart
+                    const typeCount = {};
+                    data.data.forEach(p => {
+                        let t = 'other';
+                        if (p.tags) {
+                            if (p.tags.amenity) t = 'amenity';
+                            else if (p.tags.shop) t = 'shop';
+                            else if (p.tags.tourism) t = 'tourism';
+                            else if (p.tags.leisure) t = 'leisure';
+                            else if (p.tags.office) t = 'office';
+                        }
+                        typeCount[t] = (typeCount[t] || 0) + 1;
+                    });
+                    renderPoiChart(typeCount);
+                } else {
+                    const message = data.error || 'Lỗi khi tải POI';
+                    showStatus('poiStatus', `Lỗi khi tải POI: ${message}`, 'error');
+                }
+            } catch (error) {
+                showStatus('poiStatus', 'Network error: ' + error.message, 'error');
+            }
+        }
+
+        // Analyze density
+        async function analyzeDensity() {
+            if (!poiData) {
+                showStatus('analysisStatus', 'Fetch POI data first', 'error');
+                return;
+            }
+
+            showStatus('analysisStatus', 'Đang phân tích mật độ...', 'loading');
+
+            try {
+                const method = document.getElementById('analysisMethod').value;
+                const dbscanEps = parseInt(document.getElementById('dbscanEps').value) || 800;
+                const dbscanMinPts = parseInt(document.getElementById('dbscanMinPts').value) || 5;
+
+                const response = await fetch(`${API_BASE}/analysis/density`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        pois: poiData,
+                        method: method,
+                        grid_size: 500,
+                        dbscan_eps: dbscanEps,
+                        dbscan_min_pts: dbscanMinPts
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    analysisResult = data.analysis;
+                    analysisResult.method = method; // Thêm method vào analysisResult
+                    showStatus('analysisStatus', `✓ Analysis complete (${method})`, 'success');
+
+                    // Show results in modal
+                    showResultsModal('Analysis Results', JSON.stringify(data.analysis, null, 2));
+                } else {
+                    showStatus('analysisStatus', 'Lỗi khi phân tích dữ liệu', 'error');
+                }
+            } catch (error) {
+                showStatus('analysisStatus', 'Network error: ' + error.message, 'error');
+            }
+        }
+
+        // Generate map
+        async function generateMap() {
+            if (!analysisResult) {
+                showStatus('mapStatus', 'Run density analysis first', 'error');
+                return;
+            }
+
+            showStatus('mapStatus', 'Đang tạo bản đồ...', 'loading');
+
+            try {
+                // 1. Hiển thị modal TRƯỚC (để container có size)
+                const mapModal = new bootstrap.Modal(document.getElementById('mapModal'));
+                mapModal.show();
+
+                // 2. Đợi modal fully rendered
+                document.getElementById('mapModal').addEventListener('shown.bs.modal', function initializeMapAfterModal() {
+                    // Remove listener để không chạy nhiều lần
+                    document.getElementById('mapModal').removeEventListener('shown.bs.modal', initializeMapAfterModal);
+
+                    // 3. Initialize map sau khi modal đã visible
+                    setTimeout(() => {
+                        try {
+                            // Xóa bản đồ cũ nếu có
+                            if (window.analysisMap) {
+                                window.analysisMap.remove();
+                            }
+
+                            // Khởi tạo bản đồ mới trong modal
+                            const mapContainer = document.getElementById('mapContainer');
+                            mapContainer.innerHTML = ''; // Clear previous content
+
+                            // Đảm bảo container có size
+                            mapContainer.style.width = '100%';
+                            mapContainer.style.height = '100%';
+
+                            window.analysisMap = L.map(mapContainer, {
+                                preferCanvas: true
+                            }).setView([12.24, 109.18], 12);
+
+                            // Thêm tile layer
+                            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                attribution: '© OpenStreetMap contributors',
+                                maxZoom: 19,
+                                opacity: 0.6  // Semi-transparent để heatmap dễ nhìn
+                            }).addTo(window.analysisMap);
+
+                            // Force map to recalculate size
+                            window.analysisMap.invalidateSize(true);
+
+                            // Render dựa trên method trong analysisResult
+                            const method = analysisResult.method;
+                            if (method === 'clustering') {
+                                renderClusteringMap(analysisResult.clustering);
+                            } else if (method === 'heatmap') {
+                                renderHeatmapMap(analysisResult.heatmap);
+                            } else if (method === 'kde') {
+                                renderKDEMap(analysisResult.kde_analysis);
+                            } else {
+                                throw new Error('Unknown analysis method: ' + method);
+                            }
+
+                            // Overlay competitors on analysis map
+                            if (competitorData && competitorData.length > 0) {
+                                overlayCompetitorsOnAnalysisMap();
+                            }
+
+                            showStatus('mapStatus', 'Bản đồ được tạo thành công ✓', 'success');
+                        } catch (error) {
+                            console.error('Map initialization error:', error);
+                            showStatus('mapStatus', `Map error: ${error.message}`, 'error');
+                        }
+                    }, 300); // Delay 300ms để modal fully render
+                }, { once: true });
+
+            } catch (error) {
+                console.error('Generate map error:', error);
+                showStatus('mapStatus', `Map generation failed ✗ (${error.message})`, 'error');
+            }
+        }
+
+        // Generate report
+        async function generateReport() {
+            if (!analysisResult) {
+                showStatus('reportStatus', 'Run analysis first', 'error');
+                return;
+            }
+
+            showStatus('reportStatus', 'Đang tạo báo cáo chi tiết...', 'loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/reports/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        analysis_result: analysisResult,
+                        recommendations: optimalRecommendations,
+                        competitor_count: globalCompetitorCount
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    // Show success with method info
+                    const method = analysisResult.method;
+                    const methodName = method === 'clustering' ? 'Phân Nhóm' :
+                        method === 'heatmap' ? 'Lưới Nhiệt' :
+                            method === 'kde' ? 'KDE' : method;
+
+                    showStatus('reportStatus', `✓ Đang tổng hợp Báo Cáo (${methodName})...`, 'loading');
+
+                    // Directly download the PDF and TXT
+                    downloadReports(data.report_content);
+                } else {
+                    showStatus('reportStatus', 'Lỗi khi tạo báo cáo', 'error');
+                }
+            } catch (error) {
+                showStatus('reportStatus', 'Network error: ' + error.message, 'error');
+            }
+        }
+
+        // Plot POIs on map with detailed popups
+        function plotPOIsOnMap(pois) {
+            poiLayerGroup.clearLayers();
+
+            pois.forEach(poi => {
+                const lat = poi.lat;
+                const lon = poi.lon;
+                if (lat && lon) {
+                    const info = getPoiTypeInfo(poi.tags);
+                    const name = (poi.tags && poi.tags.name) ? poi.tags.name : 'Không tên';
+
+                    L.circleMarker([lat, lon], {
+                        radius: 5,
+                        fillColor: info.color,
+                        color: info.color,
+                        weight: 1,
+                        opacity: 0.85,
+                        fillOpacity: 0.7
+                    }).bindPopup(`
+                        <div style="font-family:'Inter',sans-serif; min-width:200px;">
+                            <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#1f2937;">
+                                ${info.icon} ${name}
+                            </div>
+                            <div style="font-size:12px; color:#4b5563; display:flex; align-items:center; gap:6px; margin-bottom:3px;">
+                                <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${info.color}; flex-shrink:0;"></span>
+                                <strong>${info.label}</strong> — <em>${info.subtype || 'N/A'}</em>
+                            </div>
+                            <hr style="margin:6px 0; border:none; border-top:1px solid #e5e7eb;">
+                            <div style="font-size:11px; color:#6b7280;">
+                                📍 ${lat.toFixed(5)}, ${lon.toFixed(5)}<br>
+                                ⚖️ Trọng số: <strong>${info.weight}x</strong>
+                            </div>
+                        </div>
+                    `).addTo(poiLayerGroup);
+                }
+            });
+        }
+
+        // Show status message
+        function showStatus(elementId, message, status) {
+            const element = document.getElementById(elementId);
+            const className = `status-badge status-${status}`;
+            element.innerHTML = `<span class="${className}">${message}</span>`;
+        }
+
+        // Show results in modal
+        function showResultsModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = `<pre>${content}</pre>`;
+            new bootstrap.Modal(document.getElementById('resultsModal')).show();
+        }
+
+        // Show report preview
+        function showReportPreview(analysisResult, reportPath) {
+            const method = analysisResult.method;
+            const totalPois = analysisResult.total_pois || 0;
+            const timestamp = analysisResult.timestamp || 'N/A';
+
+            let previewContent = `
+        <div style="font-family: monospace; white-space: pre-line; background: #f8f9fa; padding: 15px; border-radius: 5px;">
+        ============================================================
+        BÁO CÁO PHÂN TÍCH MẬT ĐỘ NHU CẦU KHÁCH HÀNG - TOPZONE
+        Nha Trang, Việt Nam
+        ============================================================
+        
+        Ngày Phân Tích: ${timestamp}
+        Tổng Số POI Đã Phân Tích: ${totalPois}
+        Phương Pháp Phân Tích: ${method.toUpperCase()}
+        
+        ============================================================
+        TÓM TẮT QUAN TRỌNG
+        ============================================================`;
+
+            if (method === 'clustering') {
+                const clustering = analysisResult.clustering || {};
+                const numClusters = clustering.num_clusters || 0;
+                const clusters = clustering.clusters || [];
+                previewContent += `
+        
+        KẾT QUẢ PHÂN TÍCH CLUSTERING:
+        - Số Cụm Được Tìm Thấy: ${numClusters}
+        - Cụm Hợp Lệ: ${clusters.length}
+        - Cụm Lớn Nhất: ${clusters.length > 0 ? clusters[0].size + ' POI' : 'N/A'}`;
+            } else if (method === 'heatmap') {
+                const heatmap = analysisResult.heatmap || {};
+                const maxDensity = heatmap.max_density || 0;
+                previewContent += `
+        
+        KẾT QUẢ PHÂN TÍCH HEATMAP GRID:
+        - Mật Độ Tối Đa: ${maxDensity} POI trên mỗi ô
+        - Khu Vực Mật Độ Cao: ${Math.floor(maxDensity * 0.75)}+ POI (Vị trí tốt nhất)
+        - Khu Vực Mật Độ Trung Bình: ${Math.floor(maxDensity * 0.5)}-${Math.floor(maxDensity * 0.75)} POI`;
+            } else if (method === 'kde') {
+                const kde = analysisResult.kde_analysis || {};
+                const densityRange = kde.density_range || [0, 0];
+                previewContent += `
+        
+        KẾT QUẢ ƯỚC TÍNH MẬT ĐỘ KERNEL:
+        - Phạm Vi Mật Độ: ${densityRange[0].toFixed(4)} - ${densityRange[1].toFixed(4)}
+        - Khu Vực Mật Độ Cao: Điểm nóng cho cửa hàng TOPZONE`;
+            }
+
+            previewContent += `
+        
+        📁 Báo cáo đầy đủ được lưu tại: ${reportPath || 'D:\\report\\analysis_report_[timestamp].txt'}
+        📊 Xem bản đồ tương tác để trực quan hóa chi tiết
+        
+        ============================================================
+        </div>
+        
+        <div style="margin-top: 15px; padding: 10px; background: #e9ecef; border-radius: 5px;">
+        <strong>💡 Mẹo:</strong> Nếu hệ thống bị lỗi quyền ở D:\\report, báo cáo sẽ được tự động lưu tạm vào <code>backend/reports/</code>.
+        </div>`;
+
+            document.getElementById('modalTitle').textContent = `Báo Cáo Được Tạo - Phân Tích ${method.toUpperCase()}`;
+            document.getElementById('modalBody').innerHTML = previewContent + `
+                <div class="mt-3 text-end">
+                    <button class="btn btn-danger" onclick="downloadPDF(event)">
+                        📥 Tải PDF Về Máy
+                    </button>
+                </div>
+            `;
+            new bootstrap.Modal(document.getElementById('resultsModal')).show();
+        }
+
+        function downloadReports(txtContent) {
+            if (!analysisResult) {
+                showStatus('reportStatus', 'Chưa có kết quả phân tích', 'error');
+                return;
+            }
+
+            const reportDiv = document.createElement('div');
+            reportDiv.style.padding = '30px';
+            reportDiv.style.fontFamily = 'Arial, sans-serif';
+            reportDiv.style.color = '#333';
+
+            let html = `
+                <pre style="font-family: 'Courier New', Courier, monospace; font-size: 13px; white-space: pre-wrap; word-wrap: break-word; line-height: 1.5;">${txtContent}</pre>
+            `;
+
+            reportDiv.innerHTML = html;
+
+            // Cấu hình html2pdf
+            const opt = {
+                margin: [10, 10, 10, 10], // top, left, bottom, right
+                filename: `BaoCao_TOPZONE_${new Date().getTime()}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Show loading state
+            showStatus('reportStatus', '⏳ Đang tạo và tải file PDF...', 'loading');
+
+            // Tạo và tải PDF
+            html2pdf().set(opt).from(reportDiv).save().then(() => {
+                showStatus('reportStatus', '✅ Đã tải PDF thành công!', 'success');
+            }).catch(err => {
+                console.error("PDF generation failed:", err);
+                showStatus('reportStatus', '❌ Lỗi tạo PDF', 'error');
+            });
+        }
+
+        // ============= RENDER FUNCTIONS FOR 3 METHODS =============
+
+        // 1. CLUSTERING METHOD - Hiển thị các cụm POI được phân nhóm
+        function renderClusteringMap(clusteringData) {
+            console.log('Rendering Clustering Map:', clusteringData);
+
+            if (!clusteringData || !clusteringData.clusters || clusteringData.clusters.length === 0) {
+                showStatus('mapStatus', 'No clusters found, plotting raw POIs', 'loading');
+                plotAllPOIsOnAnalysisMap(poiData);
+                document.getElementById('mapLegend').style.display = 'none';
+                return;
+            }
+
+            // Thay vì dùng Size (bị lệch do Cụm trung tâm quá lớn), ta dùng Rank (thứ hạng) để chia đều màu
+            const totalClusters = clusteringData.clusters.length;
+
+            // Lấy eps từ params (nếu không có thì mặc định 800)
+            const epsMeters = clusteringData.params ? clusteringData.params.eps_meters : 800;
+
+            // Render các cluster
+            clusteringData.clusters.forEach((cluster, index) => {
+                // Phân bổ màu đều từ Đỏ (top 1) đến Xanh (cuối cùng) dựa vào thứ hạng
+                const intensity = totalClusters > 1 ? 1.0 - (index / (totalClusters - 1)) : 1.0;
+                const color = getColorByIntensity(intensity);
+
+                // Dùng L.circle để vẽ bán kính bằng MÉT thật trên bản đồ
+                L.circle([cluster.center[0], cluster.center[1]], {
+                    radius: epsMeters, // Bán kính thực tế của cụm (mét)
+                    fillColor: color,
+                    color: color,
+                    weight: 2,
+                    opacity: 0.8,
+                    fillOpacity: 0.2
+                }).bindPopup(`
+                    <div style="font-weight: bold;">Cluster ${cluster.cluster_id}</div>
+                    <div>📍 Size: ${cluster.size} POIs</div>
+                    <div>📌 Center: ${cluster.center[0].toFixed(4)}, ${cluster.center[1].toFixed(4)}</div>
+                    <div>📏 Radius (eps): ${epsMeters}m</div>
+                `).addTo(window.analysisMap);
+
+                // Vẽ tâm rõ nét
+                L.circleMarker([cluster.center[0], cluster.center[1]], {
+                    radius: 4, fillColor: '#fff', color: color, weight: 2, opacity: 1, fillOpacity: 1
+                }).addTo(window.analysisMap);
+            });
+
+            // Vẽ tất cả POI lên bản đồ (Nhiễu màu xám)
+            if (poiData && poiData.length > 0) {
+                poiData.forEach(poi => {
+                    L.circleMarker([poi.lat, poi.lon], {
+                        radius: 3, fillColor: '#888', color: '#888', weight: 0.5, opacity: 0.5, fillOpacity: 0.5
+                    }).addTo(window.analysisMap);
+                });
+            }
+
+            // Set clustering legend
+            document.getElementById('mapLegend').innerHTML = `
+                <div class="legend-title">🎯 CỤM THƯƠNG MẠI (CLUSTERING)</div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF3300;"></div>
+                    <span>Cụm rất lớn (Hoạt động mạnh)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FFCC00;"></div>
+                    <span>Cụm trung bình</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #00CC00;"></div>
+                    <span>Cụm nhỏ</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #0066FF;"></div>
+                    <span>Cụm rất nhỏ</span>
+                </div>
+                <div class="legend-item mt-2">
+                    <div style="width: 10px; height: 10px; border-radius: 50%; background: #888; margin-right: 12px; margin-left: 7px;"></div>
+                    <span>Điểm POI rời rạc (Noise)</span>
+                </div>
+            `;
+            document.getElementById('mapLegend').style.display = 'block';
+
+            // Hiển thị thống kê
+            const statsHtml = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${clusteringData.num_clusters || 0}</div>
+                        <div class="stat-label">Clusters Found</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${clusteringData.noise_points || 0}</div>
+                        <div class="stat-label">Noise Points</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${clusteringData.clusters.length}</div>
+                        <div class="stat-label">Valid Clusters</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${clusteringData.clusters.length > 0 ? clusteringData.clusters[0].size : 0}</div>
+                        <div class="stat-label">Largest Cluster</div>
+                    </div>
+                    ${clusteringData.silhouette_score ? `
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #28a745;">${clusteringData.silhouette_score.toFixed(2)}</div>
+                        <div class="stat-label">Silhouette Score</div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+            document.getElementById('mapStatus').innerHTML = statsHtml;
+        }
+
+        // 2. HEATMAP GRID METHOD - Hiển thị mật độ dưới dạng lưới nhiệt
+        function renderHeatmapMap(heatmapData) {
+            console.log('=== RENDERING HEATMAP ===');
+            console.log('Heatmap data:', heatmapData);
+
+            if (!heatmapData) {
+                console.error('Heatmap data is null');
+                showStatus('mapStatus', 'Heatmap data invalid', 'error');
+                plotAllPOIsOnAnalysisMap(poiData);
+                return;
+            }
+
+            const maxDensity = heatmapData.max_density || 1;
+            let hasGridDrawn = false;
+            let heatPointsCount = 0;
+
+            console.log('Max density:', maxDensity);
+
+            // Ưu tiên vẽ Lưới (Grid Polygon) nếu có dữ liệu lưới
+            if ((heatmapData.raw_grid_data || heatmapData.grid_data) && heatmapData.lat_edges && heatmapData.lon_edges) {
+                console.log('✅ Drawing Grid Polygons');
+                // Sử dụng raw_grid_data để tránh việc làm mượt (Gaussian) làm lem màu sang ô trống
+                const gridData = heatmapData.raw_grid_data || heatmapData.grid_data;
+                const currentMaxDensity = heatmapData.raw_grid_data ? (heatmapData.max_raw_density || 1) : maxDensity;
+
+                const latEdges = heatmapData.lat_edges;
+                const lonEdges = heatmapData.lon_edges;
+
+                for (let i = 0; i < Math.min(gridData.length, latEdges.length - 1); i++) {
+                    for (let j = 0; j < Math.min(gridData[i].length, lonEdges.length - 1); j++) {
+                        const density = gridData[i][j];
+
+                        // Chỉ vẽ những ô có dữ liệu thực tế (thay vì các ô bị lem màu do làm mượt)
+                        if (density > 0) {
+                            // Sử dụng căn bậc hai (sqrt) để phân bổ màu đều hơn, tránh việc 1 ô quá đậm làm các ô khác bị xanh hết
+                            const intensity = Math.min(1, Math.sqrt(density) / Math.sqrt(currentMaxDensity));
+                            const color = getColorByIntensity(intensity);
+
+                            const bounds = [
+                                [latEdges[i], lonEdges[j]],
+                                [latEdges[i + 1], lonEdges[j + 1]]
+                            ];
+
+                            L.rectangle(bounds, {
+                                color: '#ffffff',     // Viền lưới màu trắng
+                                weight: 1,            // Độ dày viền lưới
+                                fillOpacity: 0.6,     // Độ trong suốt của màu nền ô
+                                fillColor: color
+                            }).bindPopup(`
+                                <div style="font-family: 'Inter', sans-serif;">
+                                    <strong>Grid Cell</strong><br>
+                                    Density: ${density.toFixed(1)} POIs<br>
+                                    Intensity: ${(intensity * 100).toFixed(1)}%
+                                </div>
+                            `).addTo(window.analysisMap);
+
+                            hasGridDrawn = true;
+                            heatPointsCount++;
+                        }
+                    }
+                }
+            }
+
+            // Fallback: Nếu không vẽ được lưới, dùng heatLayer
+            if (!hasGridDrawn) {
+                let heatData = [];
+                if (heatmapData.heatmap_points && heatmapData.heatmap_points.length > 0) {
+                    heatData = heatmapData.heatmap_points.map(p => [p.lat, p.lon, Math.max(0.01, Math.min(1, p.density))]);
+                } else if (poiData && poiData.length > 0) {
+                    heatData = poiData.map(p => [p.lat, p.lon, 0.7]);
+                }
+
+                if (heatData.length > 0) {
+                    try {
+                        L.heatLayer(heatData, {
+                            radius: 60, blur: 50, maxZoom: 13, minOpacity: 0.2, max: 1.0,
+                            gradient: { 0.0: '#0066FF', 0.25: '#00FF00', 0.5: '#FFFF00', 0.75: '#FF6600', 1.0: '#FF0000' }
+                        }).addTo(window.analysisMap);
+                        heatPointsCount = heatData.length;
+                    } catch (error) {
+                        console.error('❌ Error adding heat layer:', error);
+                    }
+                } else {
+                    plotAllPOIsOnAnalysisMap(poiData);
+                }
+            }
+
+            // Thêm POI markers để dễ so sánh (nhỏ và mờ)
+            if (poiData && poiData.length > 0) {
+                poiData.forEach(poi => {
+                    if (poi.lat && poi.lon) {
+                        L.circleMarker([poi.lat, poi.lon], {
+                            radius: 2, fillColor: '#000000', color: '#000000', weight: 0.5, opacity: 0.15, fillOpacity: 0.1
+                        }).addTo(window.analysisMap);
+                    }
+                });
+            }
+
+            // Hiển thị thống kê
+            const latEdges = heatmapData.lat_edges || [];
+            const lonEdges = heatmapData.lon_edges || [];
+            const numLatCells = Math.max(0, latEdges.length - 1);
+            const numLonCells = Math.max(0, lonEdges.length - 1);
+
+            const statsHtml = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${Math.round(maxDensity)}</div>
+                        <div class="stat-label">Max Density</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${numLatCells}x${numLonCells}</div>
+                        <div class="stat-label">Grid Size</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${heatPointsCount}</div>
+                        <div class="stat-label">Active Cells</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('mapStatus').innerHTML = statsHtml;
+
+            // Set heatmap legend
+            document.getElementById('mapLegend').innerHTML = `
+                <div class="legend-title">🔲 LƯỚI MẬT ĐỘ (HEATMAP GRID)</div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF3300;"></div>
+                    <span>Mật độ rất cao (Đỉnh điểm)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FFCC00;"></div>
+                    <span>Mật độ cao (Tiềm năng)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #00CC00;"></div>
+                    <span>Mật độ trung bình</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #0066FF;"></div>
+                    <span>Mật độ thấp</span>
+                </div>
+                <div class="legend-item mt-2">
+                    <div style="width: 12px; height: 12px; border: 1px solid #ccc; background: rgba(255,255,255,0.6); margin-right: 12px; margin-left: 6px;"></div>
+                    <span>Ô lưới trống (0 POI)</span>
+                </div>
+            `;
+            document.getElementById('mapLegend').style.display = 'block';
+            console.log('=== HEATMAP RENDERING COMPLETE ===');
+        }
+
+        // 3. KDE METHOD - Hiển thị Kernel Density Estimation dưới dạng contour/overlay
+        function renderKDEMap(kdeData) {
+            console.log('Rendering KDE Map:', kdeData);
+
+            if (!kdeData || !kdeData.density_matrix) {
+                console.error('KDE data missing density_matrix');
+                return;
+            }
+
+            const densityMatrix = kdeData.density_matrix;
+            const gridParams = kdeData.grid_params;
+            const densityRange = kdeData.density_range;
+
+            const latRange = gridParams.lat_range;
+            const lonRange = gridParams.lon_range;
+            const minDensity = densityRange[0];
+            const maxDensity = densityRange[1];
+
+            // Tạo heatmap từ density matrix
+            const heatData = [];
+            const latStep = (latRange[1] - latRange[0]) / densityMatrix.length;
+            const lonStep = (lonRange[1] - lonRange[0]) / (densityMatrix[0]?.length || 1);
+
+            for (let i = 0; i < densityMatrix.length; i++) {
+                for (let j = 0; j < densityMatrix[i].length; j++) {
+                    const density = densityMatrix[i][j];
+                    const lat = latRange[0] + i * latStep;
+                    const lon = lonRange[0] + j * lonStep;
+                    const intensity = (density - minDensity) / (maxDensity - minDensity);
+
+                    // Thêm point nếu có density đáng kể
+                    if (intensity > 0.01) {
+                        heatData.push([lat, lon, intensity]);
+                    }
+                }
+            }
+
+            // Thêm heat layer với gradient chi tiết
+            if (heatData.length > 0) {
+                L.heatLayer(heatData, {
+                    radius: 35,
+                    blur: 30,
+                    maxZoom: 15,
+                    minOpacity: 0.1,
+                    gradient: {
+                        0.0: '#313695',    // Dark Blue
+                        0.1: '#4575b4',    // Blue
+                        0.25: '#74add1',   // Light Blue
+                        0.5: '#fee090',    // Yellow
+                        0.75: '#f46d43',   // Orange
+                        1.0: '#a50026'     // Dark Red - Hot spots
+                    }
+                }).addTo(window.analysisMap);
+            }
+
+            // Overlay POIs gốc với màu nhạt
+            if (poiData && poiData.length > 0) {
+                poiData.forEach(poi => {
+                    L.circleMarker([poi.lat, poi.lon], {
+                        radius: 3,
+                        fillColor: '#000000',
+                        color: '#000000',
+                        weight: 0.5,
+                        opacity: 0.3,
+                        fillOpacity: 0.3
+                    }).addTo(window.analysisMap);
+                });
+            }
+
+            // Hiển thị thống kê KDE
+            const statsHtml = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${maxDensity.toFixed(3)}</div>
+                        <div class="stat-label">Max Density</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${minDensity.toFixed(3)}</div>
+                        <div class="stat-label">Min Density</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${(maxDensity - minDensity).toFixed(3)}</div>
+                        <div class="stat-label">Density Range</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${densityMatrix.length}</div>
+                        <div class="stat-label">Grid Points</div>
+                    </div>
+                    ${kdeData.effective_bandwidth_meters ? `
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #6f42c1;">${Math.round(kdeData.effective_bandwidth_meters)}m</div>
+                        <div class="stat-label">Auto Bandwidth (Scott)</div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+            document.getElementById('mapStatus').innerHTML = statsHtml;
+
+            // Set KDE legend
+            document.getElementById('mapLegend').innerHTML = `
+                <div class="legend-title">🔥 ĐIỂM NÓNG NHU CẦU (KDE)</div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(to right, #f46d43, #a50026);"></div>
+                    <span>Vùng lõi (Core Hotspots)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(to right, #fee090, #f46d43);"></div>
+                    <span>Vùng đệm (High Density)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(to right, #74add1, #fee090);"></div>
+                    <span>Vùng lan tỏa (Medium)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(to right, #313695, #74add1);"></div>
+                    <span>Vùng rìa (Low Density)</span>
+                </div>
+                <div class="legend-item mt-2">
+                    <div style="width: 6px; height: 6px; border-radius: 50%; background: #000; opacity: 0.5; margin-right: 15px; margin-left: 9px;"></div>
+                    <span>Vị trí POI gốc</span>
+                </div>
+            `;
+            document.getElementById('mapLegend').style.display = 'block';
+        }
+
+        // ============= HELPER FUNCTIONS =============
+
+        // Tính màu dựa trên cường độ (0-1)
+        function getColorByIntensity(intensity) {
+            // Gradient: blue -> green -> yellow -> red
+            if (intensity < 0.25) {
+                return '#0066FF'; // Blue
+            } else if (intensity < 0.5) {
+                return '#00CC00'; // Green
+            } else if (intensity < 0.75) {
+                return '#FFCC00'; // Yellow
+            } else {
+                return '#FF3300'; // Red
+            }
+        }
+
+        // Plot all POIs trên analysis map
+        function plotAllPOIsOnAnalysisMap(pois) {
+            if (!pois || pois.length === 0) return;
+
+            pois.forEach(poi => {
+                const lat = poi.lat;
+                const lon = poi.lon;
+                if (lat && lon) {
+                    L.circleMarker([lat, lon], {
+                        radius: 5,
+                        fillColor: '#667eea',
+                        color: '#667eea',
+                        weight: 1,
+                        opacity: 0.8,
+                        fillOpacity: 0.7
+                    }).bindPopup(`POI: ${poi.tags?.name || 'Unknown'}`).addTo(window.analysisMap);
+                }
+            });
+        }
+
+        // ============= COMPETITOR FUNCTIONS =============
+
+        // Get selected brand IDs from checkboxes
+        function getSelectedBrandIds() {
+            const ids = [];
+            const allIds = ['fpt_shop', 'cellphones', 'tgdd', 'viettel_store', 'samsung_store', 'xiaomi_store', 'oppo_store', 'di_dong_viet'];
+            allIds.forEach(id => {
+                const cb = document.getElementById('comp_' + id);
+                if (cb && cb.checked) ids.push(id);
+            });
+            return ids;
+        }
+
+        // Fetch competitor stores from API
+        async function fetchCompetitors() {
+            showStatus('competitorStatus', 'Dang quet doi thu...', 'loading');
+
+            try {
+                const brandIds = getSelectedBrandIds();
+                if (brandIds.length === 0) {
+                    showStatus('competitorStatus', 'Chon it nhat 1 thuong hieu', 'error');
+                    return;
+                }
+
+                const response = await fetch(`${API_BASE}/competitors/fetch`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        brand_ids: brandIds,
+                        bbox: [11.9, 109.1, 12.3, 110.0]
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    competitorData = data.stores;
+
+                    // Update badge counts
+                    const summary = data.summary || {};
+                    Object.entries(summary).forEach(([brandName, count]) => {
+                        // Find matching brand id
+                        const brandMap = {
+                            'FPT Shop': 'fpt_shop',
+                            'CellphoneS': 'cellphones',
+                            'Thế Giới Di Động': 'tgdd',
+                            'The Gioi Di Dong': 'tgdd',
+                            'Viettel Store': 'viettel_store',
+                            'Samsung Store': 'samsung_store',
+                            'Xiaomi Store': 'xiaomi_store',
+                            'OPPO Store': 'oppo_store',
+                            'Di Động Việt': 'di_dong_viet',
+                            'Di Dong Viet': 'di_dong_viet'
+                        };
+                        const id = brandMap[brandName];
+                        if (id) {
+                            const badge = document.getElementById('count_' + id);
+                            if (badge) {
+                                badge.textContent = count;
+                                badge.className = count > 0 ? 'badge bg-success' : 'badge bg-secondary';
+                            }
+                        }
+                    });
+
+                    showStatus('competitorStatus',
+                        `Tim thay ${data.total} cua hang doi thu`, 'success');
+
+                    // Plot on main map
+                    plotCompetitorsOnMap();
+
+                    // Render Competitor Chart
+                    renderCompetitorChart(summary);
+                } else {
+                    showStatus('competitorStatus', 'Loi: ' + (data.error || ''), 'error');
+                }
+            } catch (error) {
+                showStatus('competitorStatus', 'Network error: ' + error.message, 'error');
+            }
+        }
+
+        // Plot competitor markers on the main map
+        function plotCompetitorsOnMap() {
+            // Remove old layers
+            competitorLayers.forEach(l => map.removeLayer(l));
+            competitorLayers = [];
+
+            if (!competitorData || competitorData.length === 0) return;
+
+            competitorData.forEach(store => {
+                const color = store.brand_color || '#dc3545';
+                const marker = L.circleMarker([store.lat, store.lon], {
+                    radius: 7,
+                    fillColor: color,
+                    color: '#000',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.85
+                }).bindPopup(
+                    `<strong>${store.name}</strong><br>` +
+                    `<span style="color:${color};">&#9679;</span> ${store.brand_name}<br>` +
+                    (store.address ? `<small>${store.address}</small>` : '')
+                );
+                marker.addTo(map);
+                competitorLayers.push(marker);
+            });
+
+            competitorsVisible = true;
+        }
+
+        // Toggle competitor visibility on main map
+        function toggleCompetitorsOnMap() {
+            if (competitorsVisible) {
+                competitorLayers.forEach(l => map.removeLayer(l));
+                competitorsVisible = false;
+            } else {
+                competitorLayers.forEach(l => l.addTo(map));
+                competitorsVisible = true;
+            }
+        }
+
+        // Overlay competitors on the analysis map modal
+        function overlayCompetitorsOnAnalysisMap() {
+            if (!window.analysisMap || !competitorData) return;
+
+            competitorData.forEach(store => {
+                const color = store.brand_color || '#dc3545';
+
+                // Influence radius (500m ~ 0.0045 degrees)
+                L.circle([store.lat, store.lon], {
+                    radius: 500,
+                    color: color,
+                    weight: 1,
+                    opacity: 0.3,
+                    fillColor: color,
+                    fillOpacity: 0.08
+                }).addTo(window.analysisMap);
+
+                // Store marker
+                L.circleMarker([store.lat, store.lon], {
+                    radius: 6,
+                    fillColor: color,
+                    color: '#000',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.9
+                }).bindPopup(
+                    `<strong>${store.name}</strong><br>` +
+                    `<span style="color:${color};">&#9679;</span> ${store.brand_name}`
+                ).addTo(window.analysisMap);
+            });
+        }
+
+        // Chọn / Bỏ chọn tất cả đối thủ
+        function selectAllCompetitors(checked) {
+            const ids = [
+                'comp_fpt_shop', 'comp_cellphones', 'comp_tgdd',
+                'comp_viettel_store', 'comp_samsung_store', 'comp_xiaomi_store',
+                'comp_oppo_store', 'comp_di_dong_viet'
+            ];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = checked;
+            });
+        }
+
+        // ============= OPTIMAL LOCATION FUNCTIONS =============
+
+        async function findOptimalLocations() {
+            if (!poiData) {
+                showStatus('optimalStatus', 'Fetch POI data truoc', 'error');
+                return;
+            }
+
+            showStatus('optimalStatus', 'Dang tim vi tri toi uu...', 'loading');
+
+            try {
+                const numLocations = parseInt(document.getElementById('numLocations').value);
+
+                const response = await fetch(`${API_BASE}/analysis/optimal-locations`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        pois: poiData,
+                        competitors: competitorData || [],
+                        num_locations: numLocations,
+                        analysis_result: analysisResult
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    const recs = data.recommendations;
+                    optimalRecommendations = recs;
+                    globalCompetitorCount = data.competitor_count;
+
+                    showStatus('optimalStatus',
+                        `Tim thay ${recs.length} vi tri (${data.competitor_count} doi thu)`, 'success');
+
+                    // Build results table
+                    let html = '<table class="table table-sm optimal-table">';
+                    html += '<thead><tr><th>#</th><th>Vi Tri</th><th>Method</th><th>Score</th><th>Penalty</th></tr></thead>';
+                    html += '<tbody>';
+                    recs.forEach(r => {
+                        html += `<tr>
+                            <td><strong>${r.rank}</strong></td>
+                            <td>${r.latitude.toFixed(4)}, ${r.longitude.toFixed(4)}</td>
+                            <td><span class="badge bg-info text-dark">${r.method_used}</span></td>
+                            <td>${r.score.toFixed(4)}</td>
+                            <td>${r.competitor_penalty_applied ? '<span class="badge bg-warning">Co</span>' : '<span class="badge bg-secondary">Khong</span>'}</td>
+                        </tr>`;
+                    });
+                    html += '</tbody></table>';
+                    document.getElementById('optimalResults').innerHTML = html;
+
+                    // Plot on main map
+                    plotOptimalLocations(recs);
+                } else {
+                    showStatus('optimalStatus', 'Loi: ' + (data.error || ''), 'error');
+                }
+            } catch (error) {
+                showStatus('optimalStatus', 'Network error: ' + error.message, 'error');
+            }
+        }
+
+        // Plot optimal location markers on main map
+        function plotOptimalLocations(recommendations) {
+            // Remove old
+            optimalLayers.forEach(l => map.removeLayer(l));
+            optimalLayers = [];
+
+            const bounds = [];
+
+            recommendations.forEach(rec => {
+                // Star-like marker with high zIndex to stay on top
+                const marker = L.marker([rec.latitude, rec.longitude], {
+                    zIndexOffset: 1000 + (100 - rec.rank),  // #1 highest
+                    icon: L.divIcon({
+                        className: '',
+                        html: `<div style="
+                            background: #FFD700;
+                            border: 3px solid #FF6600;
+                            border-radius: 50%;
+                            width: 28px;
+                            height: 28px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: bold;
+                            font-size: 14px;
+                            color: #333;
+                            box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+                            z-index: 9999 !important;
+                            position: relative;
+                        ">${rec.rank}</div>`,
+                        iconSize: [28, 28],
+                        iconAnchor: [14, 14]
+                    })
+                }).bindPopup(
+                    `<strong>Vi tri #${rec.rank}</strong><br>` +
+                    `Method: ${rec.method_used}<br>` +
+                    `Score: ${rec.score.toFixed(4)}<br>` +
+                    `Density: ${rec.density_score.toFixed(4)}<br>` +
+                    `Competitor Penalty: ${rec.competitor_penalty_applied ? 'Co' : 'Khong'}`
+                );
+                marker.addTo(map);
+                optimalLayers.push(marker);
+                bounds.push([rec.latitude, rec.longitude]);
+            });
+
+            // Auto-zoom to fit all optimal markers
+            if (bounds.length > 0) {
+                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+            }
+        }
+
+        // Xóa cache đối thủ và quét lại mới
+        async function clearCompetitorCache() {
+            showStatus('competitorStatus', 'Đang xóa cache...', 'loading');
+            try {
+                await fetch(`${API_BASE}/competitors/cache/clear`, { method: 'POST' });
+                showStatus('competitorStatus', '✓ Đã xóa cache. Đang quét mới...', 'loading');
+                // Reset badge counts
+                const allIds = ['fpt_shop', 'cellphones', 'tgdd', 'viettel_store', 'samsung_store', 'xiaomi_store', 'oppo_store', 'di_dong_viet'];
+                allIds.forEach(id => {
+                    const badge = document.getElementById('count_' + id);
+                    if (badge) { badge.textContent = '-'; badge.className = 'badge bg-secondary'; }
+                });
+                // Quét lại
+                await fetchCompetitors();
+            } catch (error) {
+                showStatus('competitorStatus', 'Lỗi: ' + error.message, 'error');
+            }
+        }
+
+        // Render POI Chart
+        function renderPoiChart(typeCount) {
+            const ctx = document.getElementById('poiChart');
+            ctx.style.display = 'block';
+            if (poiChartInstance) poiChartInstance.destroy();
+
+            const labels = Object.keys(typeCount);
+            const data = Object.values(typeCount);
+
+            // Đồng bộ màu chart với màu marker trên bản đồ
+            const colors = labels.map(label => {
+                const config = POI_TYPE_CONFIG[label];
+                return config ? config.color : '#95a5a6';
+            });
+
+            poiChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } },
+                        title: { display: true, text: 'Phân Bố POI', font: { size: 12 } }
+                    }
+                }
+            });
+        }
+
+        // Render Competitor Chart
+        function renderCompetitorChart(summary) {
+            const ctx = document.getElementById('competitorChart');
+            ctx.style.display = 'block';
+            if (competitorChartInstance) competitorChartInstance.destroy();
+
+            // Lọc bỏ những hãng không có cửa hàng nào
+            const labels = [];
+            const data = [];
+            Object.entries(summary).forEach(([brand, count]) => {
+                if (count > 0) {
+                    labels.push(brand);
+                    data.push(count);
+                }
+            });
+
+            if (data.length === 0) {
+                ctx.style.display = 'none';
+                return;
+            }
+
+            competitorChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Số cửa hàng',
+                        data: data,
+                        backgroundColor: '#dc3545',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Số Lượng Đối Thủ', font: { size: 12 } }
+                    },
+                    scales: {
+                        x: { ticks: { font: { size: 9 } } },
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+        }
+
+        // Initial check
+        checkHealth();
+
+        // Toggle DBSCAN params slider
+        document.getElementById('analysisMethod').addEventListener('change', function () {
+            var paramsDiv = document.getElementById('clusteringParams');
+            if (this.value === 'clustering') {
+                paramsDiv.style.display = 'block';
+            } else {
+                paramsDiv.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

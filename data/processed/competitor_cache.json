@@ -1,0 +1,157 @@
+{
+  "f6c03f2b3555863f3e98581cab19a22b32bcef5f": [],
+  "874b5551a4842c43ee712d257380d6867952633f": [
+    {
+      "id": 5249894622,
+      "name": "FPT Services",
+      "lat": 12.2525333,
+      "lon": 109.1930558,
+      "address": "Phan Chu Trinh",
+      "phone": "",
+      "website": "",
+      "osm_tags": {
+        "addr:housenumber": "20",
+        "addr:street": "Phan Chu Trinh",
+        "name": "FPT Services",
+        "opening_hours": "Mo-Fr 8:00-17:00",
+        "shop": "computer"
+      },
+      "brand_id": "fpt_shop",
+      "brand_name": "FPT Shop",
+      "brand_color": "#FF6600",
+      "brand_icon": "shopping-cart"
+    },
+    {
+      "id": 13475425836,
+      "name": "FPT.com",
+      "lat": 12.2493454,
+      "lon": 109.1831004,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "osm_tags": {
+        "name": "FPT.com",
+        "shop": "mobile_phone"
+      },
+      "brand_id": "fpt_shop",
+      "brand_name": "FPT Shop",
+      "brand_color": "#FF6600",
+      "brand_icon": "shopping-cart"
+    }
+  ],
+  "f0c6451b21ecc2512f05e0f1e37646a79a00159b": [
+    {
+      "id": 6318476645,
+      "name": "thegioididong.com",
+      "lat": 12.2583479,
+      "lon": 109.1887799,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "osm_tags": {
+        "name": "thegioididong.com",
+        "shop": "electronics"
+      },
+      "brand_id": "tgdd",
+      "brand_name": "Thế Giới Di Động",
+      "brand_color": "#FFD600",
+      "brand_icon": "mobile"
+    },
+    {
+      "id": 6318480194,
+      "name": "thegioididong.com",
+      "lat": 12.2745199,
+      "lon": 109.198315,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "osm_tags": {
+        "name": "thegioididong.com",
+        "shop": "electronics"
+      },
+      "brand_id": "tgdd",
+      "brand_name": "Thế Giới Di Động",
+      "brand_color": "#FFD600",
+      "brand_icon": "mobile"
+    },
+    {
+      "id": 12622768901,
+      "name": "Thegioididong",
+      "lat": 12.2452415,
+      "lon": 109.1914587,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "osm_tags": {
+        "name": "Thegioididong",
+        "shop": "computer"
+      },
+      "brand_id": "tgdd",
+      "brand_name": "Thế Giới Di Động",
+      "brand_color": "#FFD600",
+      "brand_icon": "mobile"
+    }
+  ],
+  "9a3bd49ac21f4f5db901337fed68ea7bc3612a6a": [
+    {
+      "id": 13033656111,
+      "name": "Viettel Store",
+      "lat": 12.2459655,
+      "lon": 109.1916998,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "osm_tags": {
+        "brand": "Viettel Store",
+        "name": "Viettel Store",
+        "shop": "mobile_phone"
+      },
+      "brand_id": "viettel_store",
+      "brand_name": "Viettel Store",
+      "brand_color": "#E50019",
+      "brand_icon": "signal"
+    },
+    {
+      "id": 13475393581,
+      "name": "Viettel Store",
+      "lat": 12.2504831,
+      "lon": 109.178097,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "osm_tags": {
+        "brand": "Viettel Store",
+        "name": "Viettel Store",
+        "shop": "mobile_phone"
+      },
+      "brand_id": "viettel_store",
+      "brand_name": "Viettel Store",
+      "brand_color": "#E50019",
+      "brand_icon": "signal"
+    }
+  ],
+  "61b09a11b9881d85e9b1a22c5484288326b3d50b": [
+    {
+      "id": 12250162501,
+      "name": "Phụ Kiện Ngon Bổ Rẻ - Phone Accessories Nha Trang - Iphone - Samsung",
+      "lat": 12.2381996,
+      "lon": 109.1917564,
+      "address": "90 Nguyễn Thị Minh Khai, Phước Hoà, Nha Trang, Khánh Hòa 650000",
+      "phone": "0822 799 898",
+      "website": "",
+      "osm_tags": {
+        "addr:street": "90 Nguyễn Thị Minh Khai, Phước Hoà, Nha Trang, Khánh Hòa 650000",
+        "name": "Phụ Kiện Ngon Bổ Rẻ - Phone Accessories Nha Trang - Iphone - Samsung",
+        "opening_hours": "24/7",
+        "shop": "mobile_phone"
+      },
+      "brand_id": "samsung_store",
+      "brand_name": "Samsung Store",
+      "brand_color": "#1428A0",
+      "brand_icon": "tablet"
+    }
+  ],
+  "d2b7a58e53dab89977094c906e929676ec533e5f": [],
+  "b487564c916f92b0d6153383f4c2580288869a2d": [],
+  "dcd5880e83f1212a94b546f3808161f6dd86a68f": []
+}

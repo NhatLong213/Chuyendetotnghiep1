@@ -1,0 +1,68 @@
+============================================================
+BÁO CÁO PHÂN TÍCH MẬT ĐỘ NHU CẦU KHÁCH HÀNG - TOPZONE
+Nha Trang, Việt Nam
+============================================================
+
+Ngày Phân Tích: 2026-04-05T07:39:51.970548
+Tổng Số POI Đã Phân Tích: 770
+Phương Pháp Phân Tích: PHÂN NHÓM
+
+============================================================
+TÓM TẮT QUAN TRỌNG
+============================================================
+
+KẾT QUẢ PHÂN TÍCH PHÂN NHÓM:
+- Số Cụm Được Tìm Thấy: 6
+- Điểm Nhiễu (Ngoại Lệ): 36
+- Cụm Hợp Lệ: 6
+
+CÁC CỤM HÀNG ĐẦU (theo kích thước):
+
+1. Cụm 0: 691 POI
+   Vị trí: 12.2496, 109.1924
+2. Cụm 1: 18 POI
+   Vị trí: 12.1895, 109.1698
+3. Cụm 3: 9 POI
+   Vị trí: 12.0507, 109.1622
+4. Cụm 2: 6 POI
+   Vị trí: 12.1723, 109.1830
+5. Cụm 5: 5 POI
+   Vị trí: 11.9172, 109.1510
+
+============================================================
+NHẬN ĐỊNH KINH DOANH & KHUYẾN NGHỊ
+============================================================
+
+PHÂN TÍCH THỊ TRƯỜNG:
+- Tổng Bộ Dữ Liệu POI: 770 điểm đã phân tích
+- Phương Pháp Phân Tích: PHÂN NHÓM - Nhóm các POI tương tự lại với nhau
+- Phân Tích Cụm: Xác định các nhóm POI tự nhiên
+- Ý Nghĩa Kinh Doanh: Khu vực có cụm lớn = Hoạt động thương mại cao
+
+KHUYẾN NGHỊ CHIẾN LƯỢC:
+1. Tập trung mở rộng ở khu vực có điểm PHÂN NHÓM cao nhất
+2. Cân nhắc tình trạng bão hòa thị trường ở cụm POI dày đặc
+3. Đánh giá khả năng tiếp cận giao thông đến vị trí được đề xuất
+4. Theo dõi mô hình du lịch theo mùa ở Nha Trang
+5. Xác thực kết quả với dữ liệu lưu lượng khách hàng
+
+CÁC BƯỚC TIẾP THEO:
+- Xem bản đồ tương tác để lập kế hoạch vị trí chi tiết
+- Thực hiện khảo sát thực địa các khu vực được đề xuất
+- Phân tích vị thế cạnh tranh ở khu vực mục tiêu
+- Phát triển chiến lược định dạng cửa hàng dựa trên mô hình nhu cầu địa phương
+
+============================================================
+CHI TIẾT KỸ THUẬT
+============================================================
+
+Thông Số Phân Tích:
+- Vị Trí: Nha Trang, Việt Nam (12.24°N, 109.18°E)
+- Loại POI: Tiện ích, Cửa hàng, Văn phòng
+- Phương Pháp Phân Tích: PHÂN NHÓM
+- Nguồn Dữ Liệu: OpenStreetMap qua Overpass API
+
+Báo Cáo Được Tạo: 2026-04-05 07:40:07
+Hệ Thống: TOPZONE Phân Tích Nhu Cầu v1.0
+
+============================================================

@@ -1,0 +1,61 @@
+============================================================
+BÁO CÁO PHÂN TÍCH MẬT ĐỘ NHU CẦU KHÁCH HÀNG - TOPZONE
+Nha Trang, Việt Nam
+============================================================
+
+Ngày Phân Tích: 2026-04-05T07:42:24.859028
+Tổng Số POI Đã Phân Tích: 770
+Phương Pháp Phân Tích: LƯỚI NHIỆT
+
+============================================================
+TÓM TẮT QUAN TRỌNG
+============================================================
+
+KẾT QUẢ PHÂN TÍCH LƯỚI NHIỆT:
+- Mật Độ Tối Đa: 160 POI trên mỗi ô
+- Tổng Số Ô Lưới: 676
+- Độ Phân Giải Lưới: 26 x 26
+
+GIẢI THÍCH MẬT ĐỘ:
+- Khu Vực Mật Độ Cao (Đỏ): 120+ POI - Vị trí hàng đầu
+- Khu Vực Mật Độ Trung Bình (Vàng): 80-120 POI - Tiềm năng tốt
+- Khu Vực Mật Độ Thấp (Xanh): 40-80 POI - Cơ hội phát triển
+- Khu Vực Mật Độ Rất Thấp (Xanh Dương): 0-40 POI - Khoảng trống thị trường
+
+============================================================
+NHẬN ĐỊNH KINH DOANH & KHUYẾN NGHỊ
+============================================================
+
+PHÂN TÍCH THỊ TRƯỜNG:
+- Tổng Bộ Dữ Liệu POI: 770 điểm đã phân tích
+- Phương Pháp Phân Tích: LƯỚI NHIỆT - Hiển thị mật độ trên toàn khu vực
+- Phân Tích Lưới: Hiển thị cường độ nhu cầu trên địa lý
+- Ý Nghĩa Kinh Doanh: Vùng đỏ = Cạnh tranh cao, Vùng xanh = Cơ hội thị trường
+
+KHUYẾN NGHỊ CHIẾN LƯỢC:
+1. Tập trung mở rộng ở khu vực có điểm LƯỚI NHIỆT cao nhất
+2. Cân nhắc tình trạng bão hòa thị trường ở cụm POI dày đặc
+3. Đánh giá khả năng tiếp cận giao thông đến vị trí được đề xuất
+4. Theo dõi mô hình du lịch theo mùa ở Nha Trang
+5. Xác thực kết quả với dữ liệu lưu lượng khách hàng
+
+CÁC BƯỚC TIẾP THEO:
+- Xem bản đồ tương tác để lập kế hoạch vị trí chi tiết
+- Thực hiện khảo sát thực địa các khu vực được đề xuất
+- Phân tích vị thế cạnh tranh ở khu vực mục tiêu
+- Phát triển chiến lược định dạng cửa hàng dựa trên mô hình nhu cầu địa phương
+
+============================================================
+CHI TIẾT KỸ THUẬT
+============================================================
+
+Thông Số Phân Tích:
+- Vị Trí: Nha Trang, Việt Nam (12.24°N, 109.18°E)
+- Loại POI: Tiện ích, Cửa hàng, Văn phòng
+- Phương Pháp Phân Tích: LƯỚI NHIỆT
+- Nguồn Dữ Liệu: OpenStreetMap qua Overpass API
+
+Báo Cáo Được Tạo: 2026-04-05 07:43:03
+Hệ Thống: TOPZONE Phân Tích Nhu Cầu v1.0
+
+============================================================
